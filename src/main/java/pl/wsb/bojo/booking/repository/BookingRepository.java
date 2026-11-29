@@ -15,4 +15,6 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
 
     @Query("SELECT b FROM Booking b JOIN b.facility f WHERE f.name = :facilityName")
     List<Booking> findBookingsByFacilityName(@Param("facilityName") String facilityName);
+    // P1 - Rezerwacje obiektów w podanym mieście, od najbliższego terminu
+    List<Booking> findByFacility_Address_CityOrderByStartAtAsc(String city);
 }
